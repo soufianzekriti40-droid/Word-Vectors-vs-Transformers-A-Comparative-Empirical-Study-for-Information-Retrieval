@@ -1,0 +1,136 @@
+
+================================================================================
+SEMANTIC SEARCH PROJECT: SUMMARY REPORT
+              Word Vectors vs Transformers:
+ A Comparative Empirical Study for Information Retrieval
+================================================================================
+
+DATASET
+--------
+- Source: AG News Topic Classification Dataset
+- Total articles: 120,000
+- Sample size: 10,000
+- Categories: World, Sports, Business, Sci/Tech
+- Balance: 2,500 articles per category
+
+METHODS COMPARED
+----------------
+1. Traditional Word Vectors (spaCy - Word2Vec)
+   - Model: en_core_web_md
+   - Dimensions: 300
+   - Approach: Mean pooling of word vectors
+
+2. Transformer Embeddings (BERT)
+   - Model: sentence-transformers/all-MiniLM-L6-v2
+   - Dimensions: 384
+   - Approach: Contextualized sentence embeddings
+
+QUANTITATIVE RESULTS
+--------------------
+Overall Performance (12 test queries):
+
+spaCy (Word2Vec):
+  - Average Precision@5: 0.850
+  - Average Similarity:   0.7172
+  - Similarity Std Dev:   0.0665
+
+Transformer (BERT):
+  - Average Precision@5: 0.917
+  - Average Similarity:   0.5236
+  - Similarity Std Dev:   0.0426
+
+Performance by Category:
+                   spacy_precision  transformer_precision
+expected_category                                        
+Business                     0.733                  0.733
+Sci/Tech                     1.000                  1.000
+Sports                       0.933                  1.000
+World                        0.733                  0.933
+
+Cluster Quality (Silhouette Score):
+  - spaCy:       0.2031
+  - Transformer: 0.2622
+  → Transformer shows better semantic separation
+
+KEY FINDINGS
+------------
+1. PRECISION: Transformer achieves 6.7% higher precision (91.7% vs 85.0%)
+
+2. SEMANTIC SEPARATION: Transformer creates more distinct clusters
+   - Better category separation in t-SNE visualization
+   - Higher silhouette score indicates tighter, more coherent clusters
+
+3. SIMILARITY SCORES: Different scales but both meaningful
+   - spaCy: Higher absolute scores (0.70-0.85)
+   - Transformer: More conservative (0.45-0.60)
+   - Score magnitudes don't indicate quality, only relative ranking matters
+
+4. CATEGORY-SPECIFIC PERFORMANCE:
+   - Both excel at Sci/Tech (100% precision)
+   - Transformer better at World news (93% vs 73%)
+   - Sports: Nearly perfect for both
+   - Business: Equal performance (73%)
+
+QUALITATIVE INSIGHTS
+--------------------
+Word Vectors (spaCy) Excel At:
+  ✓ Concrete, keyword-based queries
+  ✓ Fast retrieval (no neural network forward pass)
+  ✓ Resource-constrained environments
+  ✓ Specific terminology matching
+
+Word Vectors Struggle With:
+  ✗ Abstract concepts (diplomacy, negotiations)
+  ✗ Context-dependent word meanings (polysemy)
+  ✗ Phrase-level semantics
+  ✗ Idiomatic expressions
+
+Transformers (BERT) Excel At:
+  ✓ Nuanced, abstract language
+  ✓ Context-aware understanding
+  ✓ Phrase and sentence semantics
+  ✓ Paraphrasing and semantic similarity
+
+Transformers Struggle With:
+  ✗ Computational overhead
+  ✗ Slower inference time
+  ✗ Resource requirements (memory, GPU)
+
+CONCLUSIONS
+-----------
+1. Transformers provide superior semantic understanding for information retrieval
+   with 6.7% higher precision and better cluster separation.
+
+2. Word vectors remain valuable for:
+   - Real-time applications requiring fast retrieval
+   - Resource-constrained deployments
+   - Baseline systems and quick prototypes
+
+3. The choice depends on use case:
+   - High-precision needs → Transformers
+   - Speed/efficiency needs → Word vectors
+   - Production systems → Consider hybrid approach
+
+4. Both methods successfully retrieve semantically relevant documents,
+   demonstrating that even traditional approaches have merit in modern NLP.
+
+LIMITATIONS & FUTURE WORK
+--------------------------
+- Sample size: 10,000 articles (could scale to full 120k)
+- Single transformer model tested (could compare multiple)
+- No query expansion or re-ranking strategies
+- Could explore hybrid approaches combining both methods
+- Real user studies needed for practical evaluation
+
+FILES GENERATED
+---------------
+- results/embeddings_spacy.npy
+- results/embeddings_transformer.npy
+- results/processed_data.csv
+- results/evaluation_results.csv
+- category_distribution.png
+- text_length_distribution.png
+- comparison_metrics.png
+- precision_scatter.png
+- tsne_comparison.png
+

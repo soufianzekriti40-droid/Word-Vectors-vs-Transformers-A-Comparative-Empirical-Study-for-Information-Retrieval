@@ -1,0 +1,30 @@
+{
+  "dataset": {
+    "name": "AG News",
+    "total_size": 120000,
+    "sample_size": 10000,
+    "categories": [
+      "World",
+      "Sports",
+      "Business",
+      "Sci/Tech"
+    ]
+  },
+  "models": {
+    "spacy": {
+      "name": "en_core_web_md",
+      "dimensions": 300,
+      "avg_precision": 0.85,
+      "avg_similarity": 0.7172093987464905,
+      "silhouette_score": 0.2031
+    },
+    "transformer": {
+      "name": "all-MiniLM-L6-v2",
+      "dimensions": 384,
+      "avg_precision": 0.9166666666666666,
+      "avg_similarity": 0.5236349105834961,
+      "silhouette_score": 0.2622
+    }
+  },
+  "key_finding": "Transformers achieve 6.7% higher precision with better semantic clustering"
+}
